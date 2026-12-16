@@ -1,18 +1,10 @@
 name: Build WhatsApp Contact Saver APK
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+on: workflow_dispatch: push: branches: - main
 
-permissions:
-  contents: read
+permissions: contents: read
 
-jobs:
-  build:
-    name: Build Android APK
-    runs-on: ubuntu-latest
+jobs: build: name: Build Android APK runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -23,7 +15,6 @@ jobs:
           set -e
           mkdir -p project
           unzip -oq WhatsAppContactSaver-Project.zip -d project
-
           test -f project/settings.gradle.kts
           test -f project/app/build.gradle.kts
           test -f project/app/src/main/AndroidManifest.xml
