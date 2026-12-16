@@ -1,0 +1,34 @@
+```yaml
+name: Build WhatsApp Contact Saver APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project archive
+        run: |
+          set -e
+          ARCHIVE="WhatsAppContactSaver-Project.zip"
+          test -f "$ARCHIVE" || { echo "Missing $ARCHIVE in repository root"; ls -la; exit 1; }
+          mkdir -p project
+          unzip -oq "$ARCHIVE" -d project
+          echo "Extracted root:"
+          find project -maxdepth 3 -type f | sort | head -80
+          test -f project/settings.gradle.kts
+          test -f project/app/build.gradle.kts
+          test -f project/app/src/main/AndroidManifest.xml
+
+      - name: Set up Java 17
+        uses
